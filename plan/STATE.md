@@ -5,7 +5,7 @@ reviewed_at: 2026-07-28
 
 ## Next steps
 
-<!-- none yet -->
+- [ ] Merge or close branch fable-fixes-md — 3 ahead / 1 behind, last commit 2026-07-20
 
 ## Notes
 
