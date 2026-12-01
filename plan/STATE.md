@@ -9,8 +9,8 @@ milestone:
 
 ## Next steps
 
-- [ ] Release with Android targetSdk 36 (and Play Billing 8 — merged from release/2.4-16, not yet shipped)
-- [ ] Merge or close branch fable-fixes-md — 3 ahead / 1 behind, last commit 2026-07-20
+- [x] Release with Android targetSdk 36 (and Play Billing 8 — merged from release/2.4-16, not yet shipped)
+- [x] Merge or close branch fable-fixes-md — 3 ahead / 1 behind, last commit 2026-07-20
 
 ## Notes
 
