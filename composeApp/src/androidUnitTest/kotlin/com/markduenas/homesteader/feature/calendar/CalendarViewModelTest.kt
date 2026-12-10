@@ -191,7 +191,9 @@ class CalendarViewModelTest {
             )
         )
 
-        val state = viewModel.state.first { !it.isLoading && it.reminders.isNotEmpty() }
+        val state = viewModel.state.first {
+            !it.isLoading && it.reminders.isNotEmpty() && !it.showAddReminderDialog
+        }
         assertFalse(state.showAddReminderDialog)
         val added = state.reminders.single()
         assertEquals("Order feed", added.title)
