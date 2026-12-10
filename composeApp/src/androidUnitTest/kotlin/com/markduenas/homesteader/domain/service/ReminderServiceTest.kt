@@ -6,9 +6,11 @@ import com.markduenas.homesteader.data.repository.ReminderRepository
 import com.markduenas.homesteader.data.repository.SpeciesConfigRepository
 import com.markduenas.homesteader.data.repository.TestDatabaseHelper
 import com.markduenas.homesteader.domain.model.BreedingEventData
+import com.markduenas.homesteader.domain.model.DefaultSpeciesConfigs
 import com.markduenas.homesteader.domain.model.EventType
 import com.markduenas.homesteader.domain.model.HealthEventData
 import com.markduenas.homesteader.domain.model.ReminderType
+import com.markduenas.homesteader.domain.model.Species
 import com.markduenas.homesteader.fakes.FakeNotificationService
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -105,6 +107,19 @@ class ReminderServiceTest {
         service.generateBreedingReminders(event, "Bessie", "cattle_beef")
 
         assertEquals(listOf(ReminderType.PREGNANCY_CHECK), allReminders().map { it.reminderType })
+    }
+
+    @Test
+    fun `bred goat gets reminders from the seeded default config`() = runTest {
+        speciesConfigRepository.initializeDefaultConfigs()
+        val event = TestData.createEvent(eventType = EventType.BRED, eventDate = breedingDate)
+        val goatKey = DefaultSpeciesConfigs.configKeyFor(Species.GOAT_MEAT)!!
+
+        service.generateBreedingReminders(event, "Nanny", goatKey)
+
+        // Mar 1 + 150 days: to Jul 31 is 152 days, so 2 days earlier -> Jul 29
+        val birthDue = allReminders().single { it.reminderType == ReminderType.BIRTH_DUE }
+        assertEquals(LocalDate(2024, 7, 29), birthDue.dueDate)
     }
 
     @Test
