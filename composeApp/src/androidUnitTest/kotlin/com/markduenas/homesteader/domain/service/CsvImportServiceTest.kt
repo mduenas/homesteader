@@ -169,6 +169,20 @@ class CsvImportServiceTest {
     }
 
     @Test
+    fun `row with an empty species is rejected instead of defaulting to the first species`() {
+        val result = parseSuccess(
+            """
+            name,species,sex
+            Good,sheep,f
+            NoSpecies,,f
+            """.trimIndent()
+        )
+
+        assertEquals(listOf("Good"), result.animals.map { it.name })
+        assertEquals(listOf("Row 3: Invalid species ''"), result.errors)
+    }
+
+    @Test
     fun `invalid birth date is reported but the animal is still imported without it`() {
         val result = parseSuccess(
             """
