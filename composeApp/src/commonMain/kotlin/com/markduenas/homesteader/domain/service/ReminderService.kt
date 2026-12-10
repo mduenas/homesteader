@@ -70,21 +70,24 @@ class ReminderService(
             } else null
         }
 
-        // 1. Pregnancy Check Reminder (35 days after breeding by default)
-        val pregnancyCheckDate = ReminderCalculator.calculatePregnancyCheckDate(breedingDate)
-        reminderRepository.insertReminder(
-            animalId = event.animalId,
-            title = "Pregnancy Check Due",
-            description = "Check $animalName for pregnancy - bred on $breedingDate",
-            reminderType = ReminderType.PREGNANCY_CHECK,
-            dueDate = pregnancyCheckDate,
-            sourceEventId = event.id,
-            customData = ReminderData(
-                sireId = sireInfo?.first,
-                sireName = sireInfo?.second,
-                notes = "Days since breeding: 35"
+        // 1. Pregnancy Check Reminder (35 days after breeding by default),
+        //    only for species whose config tracks pregnancy (not poultry)
+        if (config.trackPregnancy) {
+            val pregnancyCheckDate = ReminderCalculator.calculatePregnancyCheckDate(breedingDate)
+            reminderRepository.insertReminder(
+                animalId = event.animalId,
+                title = "Pregnancy Check Due",
+                description = "Check $animalName for pregnancy - bred on $breedingDate",
+                reminderType = ReminderType.PREGNANCY_CHECK,
+                dueDate = pregnancyCheckDate,
+                sourceEventId = event.id,
+                customData = ReminderData(
+                    sireId = sireInfo?.first,
+                    sireName = sireInfo?.second,
+                    notes = "Days since breeding: 35"
+                )
             )
-        )
+        }
 
         // 2. Birth Due Reminder (based on species gestation period)
         val gestationDays = config.gestationDays

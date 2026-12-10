@@ -123,6 +123,27 @@ class ReminderServiceTest {
     }
 
     @Test
+    fun `bred chicken gets no pregnancy check because its config does not track pregnancy`() = runTest {
+        speciesConfigRepository.initializeDefaultConfigs()
+        val event = TestData.createEvent(eventType = EventType.BRED, eventDate = breedingDate)
+        val chickenKey = DefaultSpeciesConfigs.configKeyFor(Species.CHICKEN_LAYER)!!
+
+        service.generateBreedingReminders(event, "Henrietta", chickenKey)
+
+        assertTrue(allReminders().isEmpty())
+    }
+
+    @Test
+    fun `species not tracking pregnancy still gets birth due reminder from gestation`() = runTest {
+        speciesConfigRepository.insertConfig(TestData.createSpeciesConfig(trackPregnancy = false, gestationDays = 283))
+        val event = TestData.createEvent(eventType = EventType.BRED, eventDate = breedingDate)
+
+        service.generateBreedingReminders(event, "Bessie", "cattle_beef")
+
+        assertEquals(listOf(ReminderType.BIRTH_DUE), allReminders().map { it.reminderType })
+    }
+
+    @Test
     fun `breeding reminders are not created for other event types`() = runTest {
         speciesConfigRepository.insertConfig(TestData.createSpeciesConfig())
         val event = TestData.createEvent(eventType = EventType.VACCINATION, eventDate = breedingDate)
