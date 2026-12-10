@@ -161,6 +161,9 @@ class CsvImportService(
     }
 
     private fun parseSpecies(value: String): Species? {
+        // A blank value would partially match every species
+        if (value.isBlank()) return null
+
         // Try by key first
         val byKey = Species.entries.find { it.key.equals(value, ignoreCase = true) }
         if (byKey != null) return byKey
