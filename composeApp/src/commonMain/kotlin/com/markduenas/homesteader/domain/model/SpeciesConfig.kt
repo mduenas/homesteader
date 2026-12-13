@@ -213,4 +213,28 @@ object DefaultSpeciesConfigs {
         LLAMAS_ALPACAS,
         BEES
     )
+
+    /**
+     * Key of the stored [SpeciesConfig] for an animal's [Species].
+     * The two key sets differ (e.g. [Species.PIG] is "pig", its config is "pigs"),
+     * so look the config up through this rather than the enum name.
+     * Returns null when no default config exists for the species.
+     */
+    fun configKeyFor(species: Species): String? = when (species) {
+        Species.CATTLE_BEEF -> CATTLE_BEEF.speciesKey
+        Species.CATTLE_DAIRY -> CATTLE_DAIRY.speciesKey
+        Species.GOAT_MEAT -> GOATS_MEAT.speciesKey
+        Species.GOAT_DAIRY -> GOATS_DAIRY.speciesKey
+        Species.SHEEP -> SHEEP.speciesKey
+        Species.PIG -> PIGS.speciesKey
+        Species.CHICKEN_LAYER -> CHICKENS_LAYERS.speciesKey
+        Species.CHICKEN_BROILER -> CHICKENS_BROILERS.speciesKey
+        Species.TURKEY -> TURKEYS.speciesKey
+        Species.DUCK -> DUCKS.speciesKey
+        Species.QUAIL -> QUAIL.speciesKey
+        Species.RABBIT -> RABBITS.speciesKey
+        Species.HORSE -> HORSES.speciesKey
+        Species.ALPACA, Species.LLAMA -> LLAMAS_ALPACAS.speciesKey
+        Species.DONKEY, Species.CUSTOM -> null
+    }
 }
