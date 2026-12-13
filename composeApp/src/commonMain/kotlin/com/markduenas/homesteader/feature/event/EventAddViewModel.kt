@@ -7,6 +7,7 @@ import com.markduenas.homesteader.data.repository.AnimalRepository
 import com.markduenas.homesteader.data.repository.EventRepository
 import com.markduenas.homesteader.domain.model.AnimalEvent
 import com.markduenas.homesteader.domain.model.BreedingEventData
+import com.markduenas.homesteader.domain.model.DefaultSpeciesConfigs
 import com.markduenas.homesteader.domain.model.EventCategory
 import com.markduenas.homesteader.domain.model.EventData
 import com.markduenas.homesteader.domain.model.EventType
@@ -302,7 +303,7 @@ class EventAddViewModel(
         try {
             // Get the animal to find species key
             val animal = animalRepository.getAnimalById(animalId).first() ?: return
-            val speciesKey = animal.species.name.lowercase()
+            val speciesKey = DefaultSpeciesConfigs.configKeyFor(animal.species).orEmpty()
 
             when (event.eventType) {
                 EventType.BRED -> {
